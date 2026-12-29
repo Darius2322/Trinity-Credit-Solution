@@ -1,4 +1,5 @@
 # Trinity Credit Solution
 
-Three static apps: admin/, loans/, follow/. No build step and no environment variables.
-The Supabase URL and publishable key are at the top of each app.js. The database lives in Supabase; its SQL is not included here.
+Three static apps: admin/, loans/, follow/. Each app runs build.js on Vercel.
+
+Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in each Vercel project.
