@@ -1,4 +1,5 @@
 window.fillForm=async(v,loan)=>{
+ if(!window.PDFLib)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';s.onload=ok;s.onerror=()=>no(new Error('Check your connection and try again'));document.head.append(s)});
  const file=await db.storage.from('forms').download('loan-form.pdf');if(file.error)throw new Error('The official form has not been uploaded yet.');
  let serial=v?.serial;if(!serial){const r=await db.rpc('issue_form_serial');if(r.error)throw r.error;serial=r.data}
  const{PDFDocument,StandardFonts,rgb}=PDFLib,pdf=await PDFDocument.load(await file.data.arrayBuffer()),font=await pdf.embedFont(StandardFonts.Helvetica),[p1,p2]=pdf.getPages(),H=p1.getHeight(),ink=rgb(0,0,.55);
