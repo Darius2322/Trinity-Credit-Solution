@@ -5,4 +5,6 @@ if(!key.startsWith('sb_publishable_'))throw new Error('Only a publishable key ma
 fs.writeFileSync('config.js','window.CONFIG='+JSON.stringify({url,key})+';\n');
 const edit=(f,fn)=>fs.writeFileSync(f,fn(fs.readFileSync(f,'utf8')));
 edit('app.js',s=>s.replace(/createClient\('https:[^)]*\)/,'createClient(CONFIG.url,CONFIG.key)'));
-edit('index.html',s=>s.includes('config.js')?s:s.replace('<script src="app.js">','<script src="config.js"></script><script src="app.js">'));
+for(const f of fs.readdirSync('.').filter(f=>f.endsWith('.css')))edit(f,s=>s.replace(/@import url\([^)]*\);\n?/g,''));
+const head='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><link rel="stylesheet" href="v12.css">'+(fs.existsSync('v12.js')?'<script defer src="v12.js"></script>':'')+'<script defer src="theme.js"></script>';
+for(const f of ['index.html','reset.html'])edit(f,s=>{if(!s.includes('config.js'))s=s.replace('<script src="app.js">','<script src="config.js"></script><script src="app.js">');if(s.includes('theme.js'))return s;return s.replace('</head>',(f==='index.html'?head:head.replace(/<script defer src="v12.js"><\/script>/,''))+'</head>')});
