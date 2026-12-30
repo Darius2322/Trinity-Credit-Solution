@@ -1,0 +1,6 @@
+body:has(header){background:var(--bg)!important}
+body:has(div.auth,main[id]>form input[type=password]){background:#00162e url(bg.svg) center/cover fixed!important;min-height:100vh}
+div.auth,main[id]>form:has(input[type=password]){background:#ffffff1f!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid #ffffff55!important;border-top:1px solid #ffffff88!important;border-radius:24px;box-shadow:0 30px 80px #0008;color:#fff}
+div.auth input,main[id]>form:has([type=password]) input{background:#ffffffe8;color:#10203a}div.auth a,main[id]>form:has([type=password]) a{color:#ffd95a}div.auth .mut{color:#dbe8fa}.eye button{color:#44536f}
+body:has(main[id]>form input[type=password]) main>p{color:#fff;background:none;border:0;box-shadow:none;text-align:center;text-shadow:0 1px 6px #000a}
+body:has(main[id]>form input[type=password]) main>h1.brand{background:#00264dcc;backdrop-filter:blur(10px)}
