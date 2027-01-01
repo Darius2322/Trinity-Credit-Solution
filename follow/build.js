@@ -1,0 +1,14 @@
+const fs=require('fs');
+const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_PUBLISHABLE_KEY;
+if(!url||!key)throw new Error('Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY');
+if(!key.startsWith('sb_publishable_'))throw new Error('Only a publishable key may be used in a web app');
+fs.writeFileSync('config.js','window.CONFIG='+JSON.stringify({url,key})+';\n');
+const edit=(f,fn)=>fs.writeFileSync(f,fn(fs.readFileSync(f,'utf8')));
+edit('app.js',s=>s.replace(/createClient\('https:[^)]*\)/,'createClient(CONFIG.url,CONFIG.key)'));
+for(const f of fs.readdirSync('.').filter(f=>f.endsWith('.css')))edit(f,s=>s.replace(/@import url\([^)]*\);\n?/g,''));
+const head='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><link rel="stylesheet" href="v12.css">'+(fs.existsSync('v12.js')?'<script defer src="v12.js"></script>':'')+'<script defer src="theme.js"></script>';
+const extra='<link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="page.css">'+['v13.js','calls.js','sheet.js','remarks.js','shell.js','page.js'].filter(f=>fs.existsSync(f)).map(f=>'<script defer src="'+f+'"></script>').join('');
+for(const f of ['index.html','reset.html'])edit(f,s=>{if(!s.includes('config.js'))s=s.replace('<script src="app.js">','<script src="config.js"></script><script src="app.js">');if(s.includes('theme.js'))return s;return s.replace('</head>',(f==='index.html'?head+extra:head.replace(/<script defer src="v12.js"><\/script>/,''))+'</head>')});
+const patch=(f,a,z)=>{if(fs.existsSync(f))edit(f,s=>s.replace(a,z))};
+patch('sheet.js',"[k.outcome,k.next_action,k.notes].filter(Boolean).join('. ')","(k.notes||k.outcome+(k.next_action?' '+k.next_action.slice(-5).split('-').reverse().join('/'):'')).slice(0,60)");
+patch('shell.js',"if(kind==='follow')f=f.eq('assigned_to',me.id);","");

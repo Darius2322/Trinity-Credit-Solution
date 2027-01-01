@@ -1,4 +1,4 @@
-const db=supabase.createClient('https://cumrlnlixpqjimmfetcz.supabase.co','sb_publishable_tW_9khAb9kOY67LBs_teog_tSjwYc63');
+const db=supabase.createClient(CONFIG.url,CONFIG.key);
 const app=document.getElementById('app'),$=s=>app.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const theme=t=>{document.documentElement.dataset.theme=t;try{localStorage.theme=t}catch{}};
