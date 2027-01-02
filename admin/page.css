@@ -1,0 +1,15 @@
+.mclose,.bell{display:none}
+.drawer{inset:0!important;width:auto!important;padding:10px 14px 40px!important;z-index:20;box-shadow:none;animation:up .25s}.drawer>*{max-width:720px;margin-left:auto;margin-right:auto}.drawer>.x{float:none!important;position:sticky;top:0;display:block;margin-left:0;width:auto;z-index:1}
+.bell{position:relative;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;flex:none}nav .bell{color:#fff;margin-left:auto}.bell i{position:absolute;top:-2px;right:-2px;min-width:16px;border-radius:9px;background:#dc2626;color:#fff;font:700 10px/16px sans-serif}.bell i:empty{display:none}
+.remark{margin:10px 0;padding:12px;background:var(--card);border:2px solid #ffc400;border-radius:14px;display:grid;gap:8px}.remark h3{margin:0}.remark textarea,.remark input{width:100%}.latest{background:var(--soft);border-radius:10px;padding:8px 12px;margin:8px 0}
+@media(min-width:900px){.drawer{left:220px!important}.bell{display:grid}}
+@media(max-width:899px){
+main,header+main{padding:10px}h2{margin:8px 0}.stats,.cards{grid-template-columns:1fr 1fr!important;gap:8px;margin:8px 0}.stats>div,.cards div{padding:10px 12px}.stats strong,.cards b{font-size:22px}.panel{padding:12px}.grid{grid-template-columns:1fr;gap:8px}.donut{width:120px;height:120px}.donut span{width:80px;height:80px}.empty{padding:16px!important}.empty::before{display:none}
+body.has-bar #app>header,body.has-bar main[id] .menu{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;align-content:start;gap:8px;left:0;width:auto;padding:12px;z-index:15;overflow-y:auto;transform:translateX(105%)}
+body.open #app>header,body.open main[id] .menu{transform:none}
+body.has-bar #app>header>*,body.has-bar main[id] .menu>*{min-width:0}
+body.has-bar #app>header button,body.has-bar main[id] .menu button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:#ffffff14;border:0;border-radius:14px;padding:14px 6px;color:#fff;box-shadow:none}
+body.has-bar #app>header button[aria-current],body.has-bar main[id] .menu .on{background:#ffc400!important;color:#00264d!important}
+body.has-bar #app>header>b,body.has-bar .who,body.has-bar #app>header>#th,body.has-bar [data-n=Access]{display:none!important}
+body.has-bar .menu .mclose,body.has-bar #app>header .mclose{grid-column:1/-1;display:block!important;background:#ffc400;color:#00264d;font-weight:700;padding:12px}
+}

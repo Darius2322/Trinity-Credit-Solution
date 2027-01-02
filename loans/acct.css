@@ -1,0 +1,14 @@
+[data-st]{font-weight:700!important;text-transform:capitalize}
+span[data-st],select[data-st]{border-radius:99px!important;padding:3px 12px!important;border:0!important}
+[data-st=g]{color:#fff!important;background:#15803d!important}[data-st=r]{color:#fff!important;background:#dc2626!important}[data-st=a]{color:#3b2600!important;background:#fbbf24!important}
+td[data-st]{border-radius:8px}
+.app-card.approved{border-left-color:#15803d!important}.app-card.rejected{border-left-color:#dc2626!important}.app-card.received,.app-card.under_review,.app-card.documents_pending{border-left-color:#fbbf24!important}
+.drawer.profile .pic{margin:6px auto;width:92px;height:92px;border:4px solid var(--card);box-shadow:0 8px 24px #00264d33}.drawer.profile h2{text-align:center;overflow-wrap:anywhere}
+.drawer.profile>p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px auto;display:grid}.drawer.profile>p small{font-size:11px;text-transform:uppercase;letter-spacing:.06em}.drawer.profile>p span{font-weight:600;overflow-wrap:anywhere}.drawer.profile>p:empty{display:none}
+.drawer.profile>button:not(.x){display:block;width:100%;margin:8px auto;padding:12px;border-radius:12px;color:#dc2626;font-weight:700}
+.pwtoggle{display:flex!important;justify-content:space-between;align-items:center;width:100%!important;margin:8px auto;padding:12px 14px!important;border-radius:12px!important;background:#00264d!important;color:#fff!important;font-weight:700}.pwtoggle::after{content:'▾';transition:transform .2s}.pwtoggle.on::after{transform:rotate(180deg)}
+.drawer>.pwtoggle{max-width:720px}.pwform{background:var(--card);border:2px solid #ffc400;border-radius:14px;padding:14px;margin:0 auto 10px;display:grid;gap:10px;animation:up .25s}.pwform[hidden]{display:none}.pwform button{width:100%!important}.pwform p{margin:0}
+.agree{display:flex!important;align-items:center;gap:10px}.agree input{width:20px!important;height:20px;flex:none}
+.terms{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:var(--bg);color:var(--fg)}.terms ol{padding-left:18px;margin:6px 0}
+body:has(#backin){background:#00162e url(bg.svg) center/cover fixed!important}main[id]>form:has(#backin) .terms{background:#ffffffee;color:#10203a}
+form:has(#backin) a[href="reset.html"],.pwform a{display:none!important}
